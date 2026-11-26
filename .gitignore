@@ -1,0 +1,19 @@
+# Claude local config
+.claude/
+
+# Maven
+target/
+
+# Database
+*.db
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+.claude
+specs
+README.md
