@@ -67,7 +67,7 @@ Every feature is implemented by writing a failing test first, then writing the m
 
 ## 4. Authentication Modes
 
-MockOra must support two authentication mechanisms on every protected route and two OAuth 2.0 grant types.
+MockOra must support two authentication mechanisms on every protected route and one OAuth 2.0 grant type.
 
 ### 4.1 Basic Authentication
 
@@ -96,38 +96,6 @@ MockOra acts as both the **Authorization Server** and the **Resource Server**.
 - Verify token expiry, issuer, and audience claims.
 - On success, proxy the request upstream.
 - On failure, return `401 Unauthorized`.
-
-### 4.3 OAuth 2.0 — Password Grant (Resource Owner Password Credentials)
-
-> **Note:** Password Grant is deprecated in OAuth 2.1 and not supported natively by Spring Authorization Server.
-> MockOra implements it as a **custom grant type** for learning purposes.
-
-#### Flow
-```
-POST /oauth2/token
-  grant_type=password
-  username=<user>
-  password=<password>
-  client_id=<client_id>        (optional)
-  client_secret=<client_secret> (optional, required if client_id is provided)
-```
-
-#### Authorization Server responsibilities
-- Register a custom `AuthenticationConverter` and `AuthenticationProvider` for `grant_type=password`.
-- If `client_id` and `client_secret` are present:
-  - Validate them against the `clients` table.
-  - On invalid `client_id` / `client_secret`, return `401 Unauthorized`.
-  - On success, include `client_id` claim in the issued JWT.
-- If `client_id` and `client_secret` are absent: skip client validation, omit `client_id` claim.
-- Validate `username` / `password` against the `users` table (BCrypt).
-- On success, issue a signed JWT access token (same RS256 / TTL as Client Credentials).
-- JWT claims must include `sub` (username), `aud` (`mockora`), `iat`, `exp`, `iss`, and optionally `client_id`.
-- On invalid `username` / `password`, return `400 Bad Request` with `{"error": "invalid_grant"}`.
-
-#### Resource Server responsibilities
-- Same JWT validation as Client Credentials — no distinction at the resource server level.
-
----
 
 ## 5. OData V4 Proxy
 
@@ -236,5 +204,4 @@ server.port=9090
 | 3 | Basic Auth on `/odatav4/trippin/**` — security filter validates credentials against `clients` table | Done |
 | 4 | Authorization Server — `POST /oauth2/token` Client Credentials grant + RS256 JWT issuance + JWKS + discovery endpoints | Done |
 | 5 | Resource Server — Bearer JWT validation on `/odatav4/trippin/**` (signature, expiry, issuer, audience) | Done |
-| 6 | Password Grant — custom `AuthenticationConverter` + `AuthenticationProvider`, optional client validation, mandatory user validation | |
-| 7 | OData proxy — `RestClient` forwarding on `/odatav4/trippin/**`, strips `Authorization` header, preserves method/query/body/headers | |
+| 6 | OData proxy — `RestClient` forwarding on `/odatav4/trippin/**`, strips `Authorization` header, preserves method/query/body/headers | Done |
