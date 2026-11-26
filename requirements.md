@@ -233,8 +233,8 @@ server.port=9090
 |------|-----------------|--------|
 | 1 | Maven project scaffold + `Client` and `User` JPA entities + `ClientRepository` and `UserRepository` + repository tests | Done |
 | 2 | Registration API — `POST /register/client` and `POST /register/user` (open, no auth) with BCrypt hashing | Done |
-| 3 | Basic Auth on `/odatav4/trippin/**` — security filter validates credentials against `clients` table | |
-| 4 | Authorization Server — `POST /oauth2/token` Client Credentials grant + RS256 JWT issuance + JWKS + discovery endpoints | |
+| 3 | Basic Auth on `/odatav4/trippin/**` — security filter validates credentials against `clients` table | Done |
+| 4 | Authorization Server — `POST /oauth2/token` Client Credentials grant + RS256 JWT issuance + JWKS + discovery endpoints | Done |
 | 5 | Resource Server — Bearer JWT validation on `/odatav4/trippin/**` (signature, expiry, issuer, audience) | |
 | 6 | Password Grant — custom `AuthenticationConverter` + `AuthenticationProvider`, optional client validation, mandatory user validation | |
 | 7 | OData proxy — `RestClient` forwarding on `/odatav4/trippin/**`, strips `Authorization` header, preserves method/query/body/headers | |
